@@ -32,14 +32,14 @@ const AboutMe = () => {
         
         <div className='bio-text flex flex-col w-1/2'>
           <h1 className='text-4xl font-semibold mb-4'>About Tate.</h1>
-          <p className='font-tate-secondary text-base mb-3 w-full'>
-            Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas.
+          <p className='font-tate-secondary text-base mb-3 w-2/3'>
+            Hyedia Tate is a Photographer, Painter, Modal and Creative from North Miami, Florida. Her journey as a creator has spanned over 5 years and has made her a constant referred to source in the Miami Scene. 
           </p>
-          <p className='font-tate-secondary text-base mb-3 w-full'>
-            Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas.
+          <p className='font-tate-secondary text-base mb-3 w-2/3'>
+            Her style of Photography includes film and other analog sources. Her experience shooting and developing film while modeling provides her a special taste that she bring into every creative endavor.
           </p>
-          <p className='font-tate-secondary text-base mb-4 w-full'>
-            Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor.
+          <p className='font-tate-secondary text-base mb-4 w-2/3'>
+            In addition to film, she also paints as an artist and has made different creative pieces showing her creativity. If you would like to work with me or connect, you can provide your information in our Contact Me section and I will get in touch. 
           </p>
           
           <div className='thumbnail-gallery grid grid-cols-2 gap-3 mt-auto'>
