@@ -6,18 +6,32 @@ import AboutMe from './components/section/AboutMe'
 import Works from './components/section/Works'
 import Gallery from './components/section/Gallery'
 import ContactMe from './components/section/ContactMe'
-
+import BlendingAnimations from './components/section/BlendingAnimations'
 
 function App() {
-
   return (
     <div className='main-container'>
-    <Navbar />
-    <Hero />
-    <AboutMe />
-    <Works />
-    <Gallery />
-    <ContactMe />
+      <Navbar />
+      
+      <BlendingAnimations index={0}>
+        <Hero />
+      </BlendingAnimations>
+      
+      <BlendingAnimations index={1}>
+        <AboutMe />
+      </BlendingAnimations>
+      
+      <BlendingAnimations index={2}>
+        <Works />
+      </BlendingAnimations>
+      
+      <BlendingAnimations index={3}>
+        <Gallery />
+      </BlendingAnimations>
+      
+      <BlendingAnimations index={4} isLast={true}>
+        <ContactMe />
+      </BlendingAnimations>
     </div>
   )
 }
