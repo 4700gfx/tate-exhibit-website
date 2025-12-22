@@ -7,6 +7,7 @@ import Works from './components/section/Works'
 import Gallery from './components/section/Gallery'
 import ContactMe from './components/section/ContactMe'
 import BlendingAnimations from './components/section/BlendingAnimations'
+import ScrollNavigationButtons from './components/common/ScrollNavigationButtons'
 
 function App() {
   return (
@@ -32,6 +33,8 @@ function App() {
       <BlendingAnimations index={4} isLast={true}>
         <ContactMe />
       </BlendingAnimations>
+
+      <ScrollNavigationButtons />
     </div>
   )
 }

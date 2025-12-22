@@ -57,6 +57,17 @@ nav {
   --color-tate-white: #F5F5F5;
   --font-tate-primary: "Playfair Display", serif;
   --font-tate-secondary: "Cormorant Garamond", serif;
+  --font-tate-title: "Breathing", serif;
   
 }
 
+@font-face {
+  font-family: "Breathing";
+  src: url(./assets/fonts/Breathing.ttf);
+  font-display: swap;
+}
+
+.breathing-font {
+  font-family: "Breathing", "Georgia", serif;
+  font-weight: 400;
+}

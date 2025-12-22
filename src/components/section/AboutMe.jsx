@@ -11,7 +11,7 @@ const AboutMe = () => {
   return (
     <section className='bg-tate-platinum min-h-[90vh] max-h-[90vh] w-[85vw] mt-4 mx-auto p-10 flex flex-col'>
       <div className='hero-heading-row flex flex-row justify-between items-center text-3xl font-tate-primary mb-6'>
-        <h1 className='font-semibold'>Tate.</h1>
+        <h1 className='breathing-font '>Tate</h1>
         <h3 className='text-2xl'>Miami-Dade, Florida</h3>
       </div>
       
