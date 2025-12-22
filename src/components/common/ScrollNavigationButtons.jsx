@@ -28,7 +28,7 @@ const ScrollNavigationButtons = () => {
   const scrollToSection = (index) => {
     const sections = document.querySelectorAll('.section-wrapper')
     if (sections[index]) {
-      sections[index].scrollIntoView({ behavior: 'smooth', block: 'start' })
+      sections[index].scrollIntoView({ behavior: 'smooth', block: 'center' })
     }
   }
 

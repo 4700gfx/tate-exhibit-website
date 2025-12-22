@@ -1,22 +1,28 @@
 import React, { useState } from 'react'
+import picture1 from '../images/creative.jpg'
+import picture2 from '../images/painting.jpg'
+import picture3 from '../images/sunrise-bw.jpeg'
+import picture4 from '../images/market-color.jpeg'
+import picture5 from '../images/slick-bw.jpeg'
+import picture6 from '../images/lo-color.jpeg'
+import picture7 from '../images/make-money-color.jpeg'
+import picture8 from '../images/blacksuit-bw.jpeg'
+import picture9 from '../images/blackwoman-bw.jpeg'
 
 const Gallery = () => {
   const [selectedFilter, setSelectedFilter] = useState('All');
   const [mainImage, setMainImage] = useState(null);
 
   const galleryImages = [
-    { src: 'https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=800&h=800&fit=crop', title: 'Portrait Series', category: 'Photography', description: 'Capturing the essence of human emotion through intimate portrait work' },
-    { src: 'https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=800&h=800&fit=crop', title: 'Abstract Art', category: 'Painting', description: 'Exploring color theory and form through abstract expressionism' },
-    { src: 'https://images.unsplash.com/photo-1550859492-d5da9d8e45f3?w=800&h=800&fit=crop', title: 'Digital Dreams', category: 'Digital Art', description: 'Contemporary digital compositions blending technology and creativity' },
-    { src: 'https://images.unsplash.com/photo-1561214115-f2f134cc4912?w=800&h=800&fit=crop', title: 'Urban Life', category: 'Photography', description: 'Street photography documenting the pulse of city living' },
-    { src: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=800&h=800&fit=crop', title: 'Color Studies', category: 'Painting', description: 'Bold canvas work experimenting with vibrant color palettes' },
-    { src: 'https://images.unsplash.com/photo-1549887534-1541e9326642?w=800&h=800&fit=crop', title: 'Street Scenes', category: 'Photography', description: 'Candid moments captured in urban environments' },
-    { src: 'https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=800&h=800&fit=crop', title: 'Nature Abstracts', category: 'Mixed Media', description: 'Combining natural elements with artistic mediums' },
-    { src: 'https://images.unsplash.com/photo-1518640467707-6811f4a6ab73?w=800&h=800&fit=crop', title: 'Monochrome', category: 'Photography', description: 'Black and white studies exploring light and shadow' },
-    { src: 'https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?w=800&h=800&fit=crop', title: 'Texture Play', category: 'Painting', description: 'Layered paintings with rich textural depth' },
-    { src: 'https://images.unsplash.com/photo-1543857778-c4a1a3e0b2eb?w=800&h=800&fit=crop', title: 'Light Studies', category: 'Photography', description: 'Experimenting with natural and artificial light sources' },
-    { src: 'https://images.unsplash.com/photo-1536924940846-227afb31e2a5?w=800&h=800&fit=crop', title: 'Geometric Forms', category: 'Digital Art', description: 'Precision-crafted digital compositions with geometric elements' },
-    { src: 'https://images.unsplash.com/photo-1515405295579-ba7b45403062?w=800&h=800&fit=crop', title: 'Fluid Motion', category: 'Mixed Media', description: 'Dynamic pieces capturing movement and flow' }
+    { src: picture1, title: 'Portrait Series', category: 'Photography', description: 'Capturing the essence of human emotion through intimate portrait work' },
+    { src: picture2, title: 'Abstract Art', category: 'Painting', description: 'Exploring color theory and form through abstract expressionism' },
+    { src: picture3, title: 'Digital Dreams', category: 'Digital Art', description: 'Contemporary digital compositions blending technology and creativity' },
+    { src: picture4, title: 'Urban Life', category: 'Photography', description: 'Street photography documenting the pulse of city living' },
+    { src: picture5, title: 'Color Studies', category: 'Painting', description: 'Bold canvas work experimenting with vibrant color palettes' },
+    { src: picture6, title: 'Street Scenes', category: 'Photography', description: 'Candid moments captured in urban environments' },
+    { src: picture7, title: 'Nature Abstracts', category: 'Mixed Media', description: 'Combining natural elements with artistic mediums' },
+    { src: picture8, title: 'Monochrome', category: 'Photography', description: 'Black and white studies exploring light and shadow' },
+    { src: picture9, title: 'Texture Play', category: 'Painting', description: 'Layered paintings with rich textural depth' }
   ];
 
   const filters = ['All', 'Photography', 'Painting', 'Digital Art', 'Mixed Media'];

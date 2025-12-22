@@ -18,7 +18,7 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-[100] mb-8 bg-black">
+    <nav className="fixed top-0 left-0 right-0 z-[100] mb-8 bg-black mb-10">
       <div className="flex flex-row items-center justify-between w-[85vw] mx-auto px-6 py-4 text-tate-platinum font-tate-primary">
         {/* Navigation Links */}
         <ul className="flex flex-row gap-8 items-center">
