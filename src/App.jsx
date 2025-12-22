@@ -6,7 +6,7 @@ import AboutMe from './components/section/AboutMe'
 import Works from './components/section/Works'
 import Gallery from './components/section/Gallery'
 import ContactMe from './components/section/ContactMe'
-import Footer from './components/section/Footer'
+
 
 function App() {
 
@@ -15,11 +15,9 @@ function App() {
     <Navbar />
     <Hero />
     <AboutMe />
-    {/*
     <Works />
     <Gallery />
     <ContactMe />
-    <Footer /> */}
     </div>
   )
 }
