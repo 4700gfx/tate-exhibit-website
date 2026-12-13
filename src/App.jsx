@@ -1,5 +1,4 @@
 import './App.css'
-import './index.css'
 import Navbar from './components/section/Navbar'
 import Hero from './components/section/Hero'
 import AboutMe from './components/section/AboutMe'
@@ -13,26 +12,28 @@ function App() {
   return (
     <div className='main-container'>
       <Navbar />
-      
-      <BlendingAnimations index={0}>
-        <Hero />
-      </BlendingAnimations>
-      
-      <BlendingAnimations index={1}>
-        <AboutMe />
-      </BlendingAnimations>
-      
-      <BlendingAnimations index={2}>
-        <Works />
-      </BlendingAnimations>
-      
-      <BlendingAnimations index={3}>
-        <Gallery />
-      </BlendingAnimations>
-      
-      <BlendingAnimations index={4} isLast={true}>
-        <ContactMe />
-      </BlendingAnimations>
+
+      <main>
+        <BlendingAnimations index={0} id='home'>
+          <Hero />
+        </BlendingAnimations>
+
+        <BlendingAnimations index={1} id='about-us'>
+          <AboutMe />
+        </BlendingAnimations>
+
+        <BlendingAnimations index={2} id='works'>
+          <Works />
+        </BlendingAnimations>
+
+        <BlendingAnimations index={3} id='gallery'>
+          <Gallery />
+        </BlendingAnimations>
+
+        <BlendingAnimations index={4} id='contact-me' isLast={true}>
+          <ContactMe />
+        </BlendingAnimations>
+      </main>
 
       <ScrollNavigationButtons />
     </div>

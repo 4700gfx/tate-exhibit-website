@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import SectionHeader from '../common/SectionHeader'
 import image1 from '../images/slick-1-color.jpeg'
 import image2 from '../images/market-color.jpeg'
 import image3 from '../images/make-money-color.jpeg'
@@ -9,48 +10,62 @@ const AboutMe = () => {
   const galleryImages = [image1, image2, image3, image4];
 
   return (
-    <section className='bg-tate-platinum min-h-[90vh] max-h-[90vh] w-[85vw] mt-4 mx-auto p-10 flex flex-col'>
-      <div className='hero-heading-row flex flex-row justify-between items-center text-3xl font-tate-primary mb-6'>
-        <h1 className='breathing-font '>Tate</h1>
-        <h3 className='text-2xl'>Miami-Dade, Florida</h3>
-      </div>
-      
+    <section className='bg-tate-platinum lg:min-h-[90vh] lg:max-h-[90vh] w-[92vw] md:w-[85vw] mt-4 mx-auto p-5 md:p-10 flex flex-col'>
+      <SectionHeader />
+
       <div className='flex mb-6'>
-        <h1 className='text-5xl font-bold w-8/12 mx-auto leading-tight'>
-          Tate is a Photographer, Painter and Creative from Miami, Florida. This website is a compliation of creative pieces spanning from Photography to Painting and more.
+        <h1 className='text-2xl md:text-4xl lg:text-5xl font-bold font-tate-primary w-full lg:w-10/12 xl:w-8/12 mx-auto leading-tight'>
+          Tate is a Photographer, Painter and Creative from Miami, Florida. This website is a compilation of creative pieces spanning from Photography to Painting and more.
         </h1>
       </div>
-      
-      <div className='bio-section mx-auto flex flex-row gap-6 w-full flex-1 overflow-hidden'>
-        <div className='image-gallery-container flex flex-col w-1/2'>
-          <img 
-            src={mainImage} 
-            alt='bio-pic'
-            className='w-full h-full object-cover transition-all duration-300 shadow-lg'
+
+      <div className='bio-section mx-auto flex flex-col md:flex-row gap-6 w-full flex-1 lg:overflow-hidden'>
+        <div className='image-gallery-container flex flex-col w-full md:w-1/2 h-[45vh] md:h-auto overflow-hidden shadow-lg'>
+          <img
+            key={mainImage}
+            src={mainImage}
+            alt='Tate, photographer and painter'
+            loading='lazy'
+            decoding='async'
+            className='w-full h-full object-cover'
+            style={{ animation: 'fadeIn 0.4s ease-out both' }}
           />
         </div>
-        
-        <div className='bio-text flex flex-col w-1/2'>
-          <h1 className='text-4xl font-semibold mb-4'>About Tate.</h1>
-          <p className='font-tate-secondary text-base mb-3 w-2/3'>
-            Hyedia Tate is a Photographer, Painter, Modal and Creative from North Miami, Florida. Her journey as a creator has spanned over 5 years and has made her a constant referred to source in the Miami Scene. 
+
+        <div className='bio-text flex flex-col w-full md:w-1/2'>
+          <h1 className='text-3xl md:text-4xl font-semibold mb-4'>About Tate.</h1>
+          <p className='font-tate-secondary text-lg md:text-base mb-3 lg:w-2/3'>
+            Hyedia Tate is a Photographer, Painter, Model and Creative from North Miami, Florida. Her journey as a creator has spanned over 5 years and has made her a go-to name in the Miami scene.
           </p>
-          <p className='font-tate-secondary text-base mb-3 w-2/3'>
-            Her style of Photography includes film and other analog sources. Her experience shooting and developing film while modeling provides her a special taste that she bring into every creative endavor.
+          <p className='font-tate-secondary text-lg md:text-base mb-3 lg:w-2/3'>
+            Her style of Photography includes film and other analog sources. Her experience shooting and developing film while modeling gives her a special eye that she brings into every creative endeavor.
           </p>
-          <p className='font-tate-secondary text-base mb-4 w-2/3'>
-            In addition to film, she also paints as an artist and has made different creative pieces showing her creativity. If you would like to work with me or connect, you can provide your information in our Contact Me section and I will get in touch. 
+          <p className='font-tate-secondary text-lg md:text-base mb-4 lg:w-2/3'>
+            In addition to film, she also paints and has made a range of creative pieces that show her creativity. If you would like to work with Tate or connect, share your information in the Contact Me section and she will get in touch.
           </p>
-          
-          <div className='thumbnail-gallery grid grid-cols-2 gap-3 mt-auto'>
+
+          <div className='thumbnail-gallery grid grid-cols-4 md:grid-cols-2 gap-2 md:gap-3 mt-auto'>
             {galleryImages.map((img, index) => (
-              <img
+              <button
                 key={index}
-                src={img}
-                alt={`thumbnail-${index}`}
-                className='w-full h-[15vh] object-cover cursor-pointer opacity-70 hover:opacity-100 transition-opacity duration-200 border-2 border-transparent hover:border-gray-800 shadow-md'
+                type='button'
                 onMouseEnter={() => setMainImage(img)}
-              />
+                onFocus={() => setMainImage(img)}
+                onClick={() => setMainImage(img)}
+                className={`overflow-hidden shadow-md border-2 transition-all duration-300 ${
+                  mainImage === img ? 'border-gray-800 opacity-100' : 'border-transparent opacity-70 hover:opacity-100'
+                }`}
+                aria-label={`Show photo ${index + 1}`}
+                aria-pressed={mainImage === img}
+              >
+                <img
+                  src={img}
+                  alt=''
+                  loading='lazy'
+                  decoding='async'
+                  className='w-full h-[10vh] md:h-[15vh] object-cover transition-transform duration-500 hover:scale-110'
+                />
+              </button>
             ))}
           </div>
         </div>

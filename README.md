@@ -1,16 +1,26 @@
-# React + Vite
+# Tate Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portfolio site for Tate, a photographer, painter and creative from Miami-Dade, Florida.
+Built with React, Vite, Tailwind CSS and GSAP.
 
-Currently, two official plugins are available:
+## Run it
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```
+npm install
+npm run dev
+```
 
-## React Compiler
+## Contact form (EmailJS)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The Contact Me form sends through [EmailJS](https://www.emailjs.com/).
 
-## Expanding the ESLint configuration
+1. Copy `.env.example` to `.env.local` and fill in the service ID, template ID and public key from the EmailJS dashboard.
+2. Add the same three `VITE_EMAILJS_*` variables in the hosting provider's settings before deploying.
+3. The template receives `from_name`, `from_email`, `reply_to`, `subject` and `message`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Until the keys are set, the form shows a "not set up yet" message instead of sending.
+
+## Contact details and social links
+
+Tate's email, phone, location and social links live in `src/config/site.js`.
+Anything left empty is hidden on the site.
