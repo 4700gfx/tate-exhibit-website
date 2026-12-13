@@ -1,4 +1,5 @@
 import React from 'react'
+import SectionHeader from '../common/SectionHeader'
 import image1 from '../images/slick-bw.jpeg'
 import image2 from '../images/sunrise-bw.jpeg'
 import image3 from '../images/blacksuit-bw.jpeg'
@@ -13,29 +14,31 @@ const Hero = () => {
   ]
 
   return (
-    <section className='bg-tate-platinum min-h-[90vh] w-[85vw] mt-20 mb-10 mx-auto p-10 flex flex-col'>
-      {/* Header Row */}
-      <div className='hero-heading-row flex flex-row justify-between items-center text-3xl font-tate-primary mb-8'>
-        <h1 className='font-semibold breathing-font '>Tate</h1>
-        <h3 className='text-2xl'>Miami-Dade, Florida</h3>
-      </div>
+    <section className='bg-tate-platinum md:min-h-[90vh] w-[92vw] md:w-[85vw] mt-20 mb-10 mx-auto p-5 md:p-10 flex flex-col'>
+      <SectionHeader className='mb-6 md:mb-8' />
 
       {/* Tagline Section */}
-      <div className='hero-tagline font-bold text-3xl md:text-6xl font-tate-primary mt-16 mb-auto leading-tight'>
+      <div className='hero-tagline font-bold text-3xl sm:text-4xl md:text-6xl font-tate-primary mt-6 md:mt-16 mb-auto leading-tight space-y-1 md:space-y-2'>
         <h1>From the Lens of a Creative</h1>
         <h1>Bring Memories Solidified in Light Forever</h1>
         <h1>Venture into the Creative Works of Tate</h1>
       </div>
 
-      {/* Gallery Section */}
-      <div className='hero-gallery flex flex-row gap-5 overflow-x-auto mt-10 pb-4'>
+      {/* Image Strip */}
+      <div className='hero-gallery flex flex-row gap-4 md:gap-5 overflow-x-auto scrollbar-hide snap-x snap-mandatory mt-8 md:mt-10 pb-4 -mx-5 px-5 md:mx-0 md:px-0'>
         {heroImages.map((image, index) => (
-          <img 
+          <div
             key={index}
-            src={image.src} 
-            alt={image.alt}
-            className='h-[50vh] object-cover rounded-sm shadow-lg hover:scale-105 transition-transform duration-300 ease-in-out flex-shrink-0'
-          />
+            className='group snap-start flex-shrink-0 overflow-hidden rounded-sm shadow-lg'
+          >
+            <img
+              src={image.src}
+              alt={image.alt}
+              loading={index < 2 ? 'eager' : 'lazy'}
+              decoding='async'
+              className='h-[40vh] md:h-[50vh] w-auto object-cover grayscale-[15%] transition duration-500 ease-out group-hover:scale-105 group-hover:grayscale-0'
+            />
+          </div>
         ))}
       </div>
     </section>

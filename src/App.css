@@ -8,7 +8,6 @@ body{
   background-color: #000000;
 }
 
-
 /* Hide scrollbar but keep functionality */
 html {
   scroll-behavior: smooth;
@@ -20,45 +19,66 @@ html::-webkit-scrollbar {
   display: none; /* Chrome/Safari */
 }
 
-/* Ensure Navbar stays on top of all sections */
-/* Ensure Navbar stays on top with spacing */
-nav {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 9999 !important;
-  margin-bottom: 20px; /* Add space below navbar */
-}
-
-/* Add padding to sections so content doesn't hide behind navbar */
-.blend-section {
-  z-index: 1;
-  padding-top: 80px; /* Adjust this value based on your navbar height */
-}
-
-
-
-/* Ensure smooth scroll snapping */
 .main-container {
   overflow-x: hidden;
 }
 
-.blend-section {
-  position: relative;
-  width: 100%;
+/* Keep section tops clear of the fixed navbar when jumping to a section */
+.section-wrapper {
+  scroll-margin-top: 72px;
+}
+
+.scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes menuDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @theme{
   --color-tate-black: #000000;
-  --color-tate-grey: #2C2C2C; 
+  --color-tate-grey: #2C2C2C;
   --color-tate-secondary-grey: #787878;
   --color-tate-platinum: #A8A8A8;
   --color-tate-white: #F5F5F5;
   --font-tate-primary: "Playfair Display", serif;
   --font-tate-secondary: "Cormorant Garamond", serif;
   --font-tate-title: "Breathing", serif;
-  
 }
 
 @font-face {
@@ -70,4 +90,17 @@ nav {
 .breathing-font {
   font-family: "Breathing", "Georgia", serif;
   font-weight: 400;
+}
+
+/* Respect visitors who turn off motion in their system settings */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
