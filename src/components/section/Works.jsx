@@ -1,5 +1,6 @@
 import React from 'react'
 import SectionHeader from '../common/SectionHeader'
+import SplitWords from '../common/SplitWords'
 import photography from '../images/photography.jpg'
 import painting from '../images/painting.jpg'
 
@@ -38,9 +39,9 @@ const Works = () => {
       <SectionHeader />
 
       {/* Section Title */}
-      <div className='hero-tagline font-semibold text-3xl md:text-6xl font-tate-primary mb-6 md:mb-8 leading-tight' data-reveal>
-        <h1>Types of Work</h1>
-        <h2 className='text-xl md:text-2xl font-tate-secondary font-normal mt-2'>Exploring creativity across multiple mediums</h2>
+      <div className='hero-tagline font-semibold text-3xl md:text-6xl font-tate-primary mb-6 md:mb-8 leading-tight'>
+        <h1 data-reveal='words'><SplitWords text='Types of Work' /></h1>
+        <h2 className='text-xl md:text-2xl font-tate-secondary font-normal mt-2' data-reveal='rise'>Exploring creativity across multiple mediums</h2>
       </div>
 
       {/* Work Types Grid */}
@@ -52,7 +53,7 @@ const Works = () => {
             onClick={scrollToGallery}
             className='group relative overflow-hidden shadow-lg cursor-pointer text-left h-56 sm:h-64 md:h-72 tall:h-auto transition-shadow duration-300 hover:shadow-2xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gray-800'
             aria-label={`${work.title}: see the gallery`}
-            data-reveal
+            data-reveal='tilt'
           >
             <img
               src={work.image}

@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import emailjs from 'emailjs-com'
 import { Mail, Phone, MapPin, Instagram, Twitter, Linkedin, Send, LoaderCircle, Check } from 'lucide-react'
 import SectionHeader from '../common/SectionHeader'
+import SplitWords from '../common/SplitWords'
 import { contactInfo, socialLinks, emailJsConfig } from '../../config/site'
 
 const socialIcons = { Instagram, Twitter, LinkedIn: Linkedin }
@@ -70,16 +71,16 @@ const ContactMe = () => {
       <SectionHeader />
 
       {/* Section Title */}
-      <div className='hero-tagline font-semibold text-3xl md:text-6xl font-tate-primary mb-6 leading-tight text-center' data-reveal>
-        <h1>Let's Connect</h1>
-        <h2 className='text-xl md:text-2xl font-tate-secondary font-normal mt-2'>Get in touch for collaborations and inquiries</h2>
+      <div className='hero-tagline font-semibold text-3xl md:text-6xl font-tate-primary mb-6 leading-tight text-center'>
+        <h1 data-reveal='words'><SplitWords text="Let's Connect" /></h1>
+        <h2 className='text-xl md:text-2xl font-tate-secondary font-normal mt-2' data-reveal='rise'>Get in touch for collaborations and inquiries</h2>
       </div>
 
       {/* Contact Content - Centered */}
       <div className='flex-1 flex items-center justify-center'>
         <div className='w-full max-w-2xl'>
           {/* Contact Form */}
-          <form onSubmit={handleSubmit} className='space-y-3 mb-6' data-reveal>
+          <form onSubmit={handleSubmit} className='space-y-3 mb-6' data-reveal='stagger' data-reveal-child='fade-left'>
             <div className='grid grid-cols-1 sm:grid-cols-2 gap-3'>
               <label className='block'>
                 <span className='sr-only'>Your name</span>
@@ -139,23 +140,25 @@ const ContactMe = () => {
               />
             </label>
 
-            <button
-              type='submit'
-              disabled={isSending}
-              className='w-full bg-gray-800 text-white py-3 font-semibold font-tate-primary text-lg flex items-center justify-center gap-2 transition-all duration-300 hover:bg-black hover:shadow-lg active:scale-[0.98] disabled:cursor-wait disabled:hover:bg-gray-800'
-            >
-              {isSending ? (
-                <>
-                  <LoaderCircle className='w-5 h-5 animate-spin' aria-hidden='true' />
-                  Sending...
-                </>
-              ) : (
-                <>
-                  Send Message
-                  <Send className='w-4 h-4' aria-hidden='true' />
-                </>
-              )}
-            </button>
+            <div>
+              <button
+                type='submit'
+                disabled={isSending}
+                className='w-full bg-gray-800 text-white py-3 font-semibold font-tate-primary text-lg flex items-center justify-center gap-2 transition-all duration-300 hover:bg-black hover:shadow-lg active:scale-[0.98] disabled:cursor-wait disabled:hover:bg-gray-800'
+              >
+                {isSending ? (
+                  <>
+                    <LoaderCircle className='w-5 h-5 animate-spin' aria-hidden='true' />
+                    Sending...
+                  </>
+                ) : (
+                  <>
+                    Send Message
+                    <Send className='w-4 h-4' aria-hidden='true' />
+                  </>
+                )}
+              </button>
+            </div>
 
             <div aria-live='polite' className='min-h-[1.5rem] font-tate-secondary text-base'>
               {status === 'sent' && (
@@ -171,7 +174,7 @@ const ContactMe = () => {
           </form>
 
           {/* Contact Info & Social */}
-          <div className='flex flex-col sm:flex-row justify-between items-start gap-6' data-reveal>
+          <div className='flex flex-col sm:flex-row justify-between items-start gap-6' data-reveal='stagger' data-reveal-child='pop'>
             <div className='flex-1'>
               <h3 className='text-xl font-semibold font-tate-primary mb-2'>Contact Info</h3>
               <ul className='space-y-2 font-tate-secondary text-base'>
