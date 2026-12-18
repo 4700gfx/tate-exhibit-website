@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* Desktop-size screens that are also tall enough to show a whole section at once.
+   Short landscape tablets and small laptops skip the fixed-height layout so nothing is cut off. */
+@custom-variant tall (@media (min-width: 1024px) and (min-height: 820px));
+
 h1, li, ul, nav{
   font-family: "Cormorant Garamond", serif;
 }
@@ -21,6 +25,18 @@ html::-webkit-scrollbar {
 
 .main-container {
   overflow-x: hidden;
+  overflow-x: clip;
+}
+
+/* Touch polish: no grey flash on tap, no double-tap zoom delay on controls */
+button, a, [role='button'] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Lets the navbar slide away smoothly when it hides on scroll */
+.site-nav {
+  will-change: transform;
 }
 
 /* Keep section tops clear of the fixed navbar when jumping to a section */

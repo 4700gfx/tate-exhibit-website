@@ -1,147 +1,77 @@
-import React, { useEffect, useRef } from 'react'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import React, { useLayoutEffect, useRef } from 'react'
+import { gsap, MOTION, revealChildren } from '../../lib/motion'
 
-gsap.registerPlugin(ScrollTrigger)
+// How each section drifts in on desktop. Kept small so it reads as polish, not a trick.
+const desktopEnter = {
+  0: { y: 60, scale: 0.97 },
+  1: { x: -60, scale: 0.97 },
+  2: { x: 60, scale: 0.97 },
+  3: { y: 80, scale: 0.95 },
+  4: { y: 60, scale: 0.98 },
+}
 
 const BlendingAnimations = ({ children, index, id, isLast = false }) => {
   const sectionRef = useRef(null)
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const section = sectionRef.current
+    const mm = gsap.matchMedia()
 
-    // Visitors who turn off motion get the sections without the scroll effects
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return undefined
-    }
+    // Desktop: sections blend in and out as you scroll, tied to the scrollbar
+    mm.add(MOTION.desktop, () => {
+      const enter = desktopEnter[index] || desktopEnter[0]
 
-    // Softer movement on phones so sections don't swing off a narrow screen
-    const m = window.matchMedia('(max-width: 767px)').matches ? 0.35 : 1
+      // One scrubbed timeline per section: drift in, hold while it fills the
+      // screen, then ease back as the next one arrives. A single timeline keeps
+      // the in and out steps from fighting over the same properties.
+      const tl = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: {
+          trigger: section,
+          start: 'top bottom',
+          end: isLast ? 'bottom bottom' : 'bottom top',
+          scrub: 0.6,
+        },
+      })
 
-    // Different animation styles based on index - MORE NOTICEABLE
-    const animations = {
-      0: { // Hero - Dramatic Fade and Scale
-        fadeIn: (progress) => ({
-          opacity: Math.pow(progress, 0.5),
-          scale: 0.6 + (progress * 0.4),
-          y: 120 * m * (1 - progress),
-          rotateX: 25 * m * (1 - progress)
-        }),
-        fadeOut: (progress) => ({
-          opacity: 1 - Math.pow(progress, 0.8),
-          scale: 1 - (progress * 0.2),
-          y: -100 * m * progress
-        })
-      },
-      1: { // AboutMe - Bold Slide from Left
-        fadeIn: (progress) => ({
-          opacity: Math.pow(progress, 0.5),
-          scale: 0.75 + (progress * 0.25),
-          x: -200 * m * (1 - progress),
-          rotateY: -35 * m * (1 - progress)
-        }),
-        fadeOut: (progress) => ({
-          opacity: 1 - Math.pow(progress, 0.8),
-          scale: 1 - (progress * 0.15),
-          x: 120 * m * progress
-        })
-      },
-      2: { // Works - Bold Slide from Right
-        fadeIn: (progress) => ({
-          opacity: Math.pow(progress, 0.5),
-          scale: 0.75 + (progress * 0.25),
-          x: 200 * m * (1 - progress),
-          rotateY: 35 * m * (1 - progress)
-        }),
-        fadeOut: (progress) => ({
-          opacity: 1 - Math.pow(progress, 0.8),
-          scale: 1 - (progress * 0.15),
-          x: -120 * m * progress
-        })
-      },
-      3: { // Gallery - Dramatic Zoom In
-        fadeIn: (progress) => ({
-          opacity: Math.pow(progress, 0.5),
-          scale: 0.5 + (progress * 0.5),
-          y: 150 * m * (1 - progress),
-          rotateX: 20 * m * (1 - progress)
-        }),
-        fadeOut: (progress) => ({
-          opacity: 1 - Math.pow(progress, 0.8),
-          scale: 1 + (progress * 0.25),
-          y: -120 * m * progress
-        })
-      },
-      4: { // Contact - Smooth Fade In (stays visible at bottom)
-        fadeIn: (progress) => ({
-          opacity: Math.pow(progress, 0.5),
-          scale: 0.85 + (progress * 0.15),
-          y: 80 * m * (1 - progress)
-        }),
-        fadeOut: () => ({
-          opacity: 1, // Stay visible
-          scale: 1,
-          y: 0
-        })
+      if (index === 0) {
+        tl.to({}, { duration: 0.65 })
+      } else {
+        tl.fromTo(section, { autoAlpha: 0.15, ...enter }, { autoAlpha: 1, x: 0, y: 0, scale: 1, duration: 0.35 })
+          .to({}, { duration: 0.3 })
       }
-    }
 
-    const animationStyle = animations[index] || animations[0]
-
-    // Single smooth animation that handles both scroll directions
-    const timeline = gsap.timeline({
-      scrollTrigger: {
-        trigger: section,
-        start: 'top bottom',
-        end: isLast ? 'bottom bottom' : 'bottom top',
-        scrub: 0.8,
-        onUpdate: (self) => {
-          const progress = self.progress
-          
-          // Fade in from 0 to 0.3 of scroll progress
-          if (progress < 0.3) {
-            const fadeInProgress = progress / 0.3
-            gsap.set(section, animationStyle.fadeIn(fadeInProgress))
-          }
-          // Fully visible from 0.3 to 0.7
-          else if (progress >= 0.3 && progress <= 0.7) {
-            gsap.set(section, {
-              opacity: 1,
-              scale: 1,
-              x: 0,
-              y: 0,
-              rotateX: 0,
-              rotateY: 0
-            })
-          }
-          // Fade out from 0.7 to 1.0 (unless it's the last section)
-          else if (!isLast) {
-            const fadeOutProgress = (progress - 0.7) / 0.3
-            gsap.set(section, animationStyle.fadeOut(fadeOutProgress))
-          }
-        }
+      if (!isLast) {
+        tl.to(section, { autoAlpha: 0.3, scale: 0.96, y: -40, duration: 0.35 })
       }
+
+      revealChildren(section)
     })
 
-    return () => {
-      timeline.scrollTrigger?.kill()
-      timeline.kill()
-    }
+    // Phones and tablets: one gentle reveal per section and no fade-out,
+    // because sections are taller than the screen and people read them while scrolling
+    mm.add(MOTION.touch, () => {
+      if (index !== 0) {
+        gsap.from(section, {
+          autoAlpha: 0,
+          y: 40,
+          duration: 0.9,
+          clearProps: 'transform',
+          scrollTrigger: { trigger: section, start: 'top 92%', once: true },
+        })
+      }
+
+      revealChildren(section, { y: 20, start: 'top 92%' })
+    })
+
+    return () => mm.revert()
   }, [index, isLast])
 
   return (
-    <div 
+    <div
       ref={sectionRef}
       id={id}
-      className='section-wrapper'
-      style={{
-        minHeight: '100vh',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        willChange: 'transform, opacity',
-        perspective: '1500px'
-      }}
+      className='section-wrapper flex items-center justify-center lg:min-h-screen'
     >
       {children}
     </div>

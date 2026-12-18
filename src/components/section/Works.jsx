@@ -34,24 +34,25 @@ const Works = () => {
   }
 
   return (
-    <section className='bg-tate-platinum lg:min-h-[90vh] lg:max-h-[90vh] w-[92vw] md:w-[85vw] mt-4 mx-auto p-5 md:p-10 flex flex-col'>
+    <section className='bg-tate-platinum lg:min-h-[90vh] tall:max-h-[90vh] w-[92vw] md:w-[85vw] mt-4 mx-auto p-5 md:p-10 flex flex-col'>
       <SectionHeader />
 
       {/* Section Title */}
-      <div className='hero-tagline font-semibold text-3xl md:text-6xl font-tate-primary mb-6 md:mb-8 leading-tight'>
+      <div className='hero-tagline font-semibold text-3xl md:text-6xl font-tate-primary mb-6 md:mb-8 leading-tight' data-reveal>
         <h1>Types of Work</h1>
         <h2 className='text-xl md:text-2xl font-tate-secondary font-normal mt-2'>Exploring creativity across multiple mediums</h2>
       </div>
 
       {/* Work Types Grid */}
-      <div className='grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 flex-1 lg:overflow-hidden'>
+      <div className='grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 flex-1 tall:overflow-hidden'>
         {workTypes.map((work, index) => (
           <button
             key={index}
             type='button'
             onClick={scrollToGallery}
-            className='group relative overflow-hidden shadow-lg cursor-pointer text-left h-56 sm:h-64 lg:h-auto transition-all duration-300 hover:shadow-2xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gray-800'
+            className='group relative overflow-hidden shadow-lg cursor-pointer text-left h-56 sm:h-64 md:h-72 tall:h-auto transition-shadow duration-300 hover:shadow-2xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gray-800'
             aria-label={`${work.title}: see the gallery`}
+            data-reveal
           >
             <img
               src={work.image}
@@ -65,7 +66,7 @@ const Works = () => {
               <p className='text-white/90 text-base font-tate-secondary transition-transform duration-500 group-hover:-translate-y-1'>
                 {work.description}
               </p>
-              <span className='mt-3 text-sm text-white/0 font-tate-secondary tracking-wide transition-all duration-500 group-hover:text-white/80 group-focus-visible:text-white/80'>
+              <span className='mt-3 text-sm text-white/0 [@media(hover:none)]:text-white/80 font-tate-secondary tracking-wide transition-all duration-500 group-hover:text-white/80 group-focus-visible:text-white/80'>
                 See the gallery →
               </span>
             </div>
