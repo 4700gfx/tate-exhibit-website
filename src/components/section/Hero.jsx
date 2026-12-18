@@ -1,23 +1,17 @@
 import React, { useLayoutEffect, useRef } from 'react'
 import { gsap, MOTION } from '../../lib/motion'
 import SectionHeader from '../common/SectionHeader'
-import image1 from '../images/slick-bw.jpeg'
-import image2 from '../images/sunrise-bw.jpeg'
-import image3 from '../images/blacksuit-bw.jpeg'
-import image4 from '../images/blackwoman-bw.jpeg'
+import SplitWords from '../common/SplitWords'
+import { PHOTOS } from '../../config/photos'
 
 const Hero = () => {
-  const heroImages = [
-    { src: image1, alt: 'Slick portrait in black and white' },
-    { src: image2, alt: 'Sunrise landscape in black and white' },
-    { src: image3, alt: 'Black suit portrait in black and white' },
-    { src: image4, alt: 'Portrait of black woman in black and white' }
-  ]
+  const heroImages = [PHOTOS.roots, PHOTOS.firstLight, PHOTOS.twoInBlack, PHOTOS.sunlitSmile]
 
   const heroRef = useRef(null)
 
-  // Opening sequence: the lines rise in one after another, then the photos
-  // wipe up into place. Runs once on load, on every screen size.
+  // Opening sequence: each line rises in word by word, then the photos wipe
+  // up into place with their captions following. Runs once on load, on every
+  // screen size.
   useLayoutEffect(() => {
     const mm = gsap.matchMedia(heroRef)
 
@@ -25,8 +19,12 @@ const Hero = () => {
       const isSmall = window.matchMedia('(max-width: 767px)').matches
       const tl = gsap.timeline({ delay: 0.15 })
 
-      tl.from('.hero-heading-row', { autoAlpha: 0, y: -12, duration: 0.6 })
-        .from('.hero-line', { autoAlpha: 0, yPercent: 60, duration: 0.9, stagger: 0.14 }, '-=0.3')
+      tl.from('.hero-line .split-word', {
+        yPercent: 110,
+        duration: isSmall ? 0.7 : 0.9,
+        ease: 'power4.out',
+        stagger: isSmall ? 0.025 : 0.035,
+      })
         .from('.hero-photo', {
           clipPath: 'inset(100% 0% 0% 0%)',
           duration: 1.1,
@@ -35,6 +33,13 @@ const Hero = () => {
           y: 24,
           clearProps: 'clipPath,transform',
         }, '-=0.5')
+        .from('.hero-caption', {
+          autoAlpha: 0,
+          y: 16,
+          duration: 0.6,
+          stagger: isSmall ? 0.06 : 0.1,
+          clearProps: 'transform,opacity,visibility',
+        }, '-=0.6')
     })
 
     return () => mm.revert()
@@ -46,17 +51,17 @@ const Hero = () => {
 
       {/* Tagline Section */}
       <div className='hero-tagline font-bold text-3xl sm:text-4xl md:text-6xl font-tate-primary mt-6 md:mt-16 mb-auto leading-tight space-y-1 md:space-y-2'>
-        <h1 className='hero-line'>From the Lens of a Creative</h1>
-        <h1 className='hero-line'>Bring Memories Solidified in Light Forever</h1>
-        <h1 className='hero-line'>Venture into the Creative Works of Tate</h1>
+        <h1 className='hero-line'><SplitWords text='From the Lens of a Creative' /></h1>
+        <h1 className='hero-line'><SplitWords text='Bring Memories Solidified in Light Forever' /></h1>
+        <h1 className='hero-line'><SplitWords text='Venture into the Creative Works of Tate' /></h1>
       </div>
 
       {/* Image Strip */}
       <div className='hero-gallery flex flex-row gap-4 md:gap-5 overflow-x-auto scrollbar-hide snap-x snap-mandatory mt-8 md:mt-10 pb-4 -mx-5 px-5 md:mx-0 md:px-0'>
         {heroImages.map((image, index) => (
-          <div
+          <figure
             key={index}
-            className='hero-photo group snap-start flex-shrink-0 overflow-hidden rounded-sm shadow-lg'
+            className='hero-photo group relative m-0 snap-start flex-shrink-0 overflow-hidden rounded-sm shadow-lg'
           >
             <img
               src={image.src}
@@ -65,7 +70,11 @@ const Hero = () => {
               decoding='async'
               className='h-[38svh] sm:h-[42svh] md:h-[46svh] lg:h-[50vh] w-auto object-cover grayscale-[15%] transition duration-500 ease-out group-hover:scale-105 group-hover:grayscale-0'
             />
-          </div>
+            <figcaption className='hero-caption pointer-events-none absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-3 pt-10 text-white'>
+              <p className='text-base md:text-lg font-semibold font-tate-primary leading-tight transition-transform duration-500 [@media(hover:hover)]:translate-y-1 group-hover:translate-y-0'>{image.title}</p>
+              <p className='text-xs md:text-sm text-white/80 font-tate-secondary'>{image.category} · {image.style}</p>
+            </figcaption>
+          </figure>
         ))}
       </div>
     </section>

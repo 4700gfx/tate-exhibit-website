@@ -1,13 +1,15 @@
 import React, { useLayoutEffect, useRef } from 'react'
 import { gsap, MOTION, revealChildren } from '../../lib/motion'
 
-// How each section drifts in on desktop. Kept small so it reads as polish, not a trick.
+// How each section drifts in on desktop. Each comes from its own direction
+// with a slight turn, so the page reads as a sequence rather than one effect
+// repeated.
 const desktopEnter = {
   0: { y: 60, scale: 0.97 },
-  1: { x: -60, scale: 0.97 },
-  2: { x: 60, scale: 0.97 },
-  3: { y: 80, scale: 0.95 },
-  4: { y: 60, scale: 0.98 },
+  1: { x: -90, rotate: -1.5, scale: 0.95 },
+  2: { x: 90, rotate: 1.5, scale: 0.95 },
+  3: { y: 110, scale: 0.92 },
+  4: { y: 80, rotateX: 10, transformPerspective: 1400, transformOrigin: '50% 100%', scale: 0.96 },
 }
 
 const BlendingAnimations = ({ children, index, id, isLast = false }) => {
@@ -37,7 +39,7 @@ const BlendingAnimations = ({ children, index, id, isLast = false }) => {
       if (index === 0) {
         tl.to({}, { duration: 0.65 })
       } else {
-        tl.fromTo(section, { autoAlpha: 0.15, ...enter }, { autoAlpha: 1, x: 0, y: 0, scale: 1, duration: 0.35 })
+        tl.fromTo(section, { autoAlpha: 0.15, ...enter }, { autoAlpha: 1, x: 0, y: 0, rotate: 0, rotateX: 0, scale: 1, duration: 0.35 })
           .to({}, { duration: 0.3 })
       }
 
@@ -61,7 +63,7 @@ const BlendingAnimations = ({ children, index, id, isLast = false }) => {
         })
       }
 
-      revealChildren(section, { y: 20, start: 'top 92%' })
+      revealChildren(section, { touch: true, start: 'top 92%' })
     })
 
     return () => mm.revert()
