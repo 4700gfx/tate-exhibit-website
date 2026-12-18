@@ -19,16 +19,29 @@ const ScrollNavigationButtons = () => {
       })
     }
 
-    window.addEventListener('scroll', handleScroll)
+    // Check at most once per frame so scrolling stays smooth on phones
+    let frame = 0
+    const onScroll = () => {
+      if (frame) return
+      frame = requestAnimationFrame(() => {
+        frame = 0
+        handleScroll()
+      })
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true })
     handleScroll() // Initial check
 
-    return () => window.removeEventListener('scroll', handleScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      cancelAnimationFrame(frame)
+    }
   }, [])
 
   const scrollToSection = (index) => {
     const sections = document.querySelectorAll('.section-wrapper')
     if (sections[index]) {
-      sections[index].scrollIntoView({ behavior: 'smooth', block: 'center' })
+      sections[index].scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
   }
 
@@ -43,16 +56,16 @@ const ScrollNavigationButtons = () => {
   }
 
   return (
-    <div className='fixed right-8 bottom-8 z-[100] flex flex-col gap-4'>
+    <div className='fixed right-4 bottom-4 md:right-8 md:bottom-8 z-[90] flex flex-col gap-3 md:gap-4' style={{ marginBottom: 'env(safe-area-inset-bottom)' }}>
       {/* Scroll to Top Button */}
       {currentSection > 0 && (
         <button
           onClick={scrollToTop}
-          className='group bg-gray-800 text-white p-4 rounded-full shadow-lg hover:bg-black transition-all duration-300 hover:scale-110 active:scale-95'
+          className='group bg-gray-800/90 text-white p-3 md:p-4 rounded-full shadow-lg hover:bg-black transition-all duration-300 hover:scale-110 active:scale-95'
           aria-label='Scroll to top'
         >
           <svg 
-            className='w-6 h-6 transition-transform duration-300 group-hover:-translate-y-1' 
+            className='w-5 h-5 md:w-6 md:h-6 transition-transform duration-300 group-hover:-translate-y-1' 
             fill='none' 
             stroke='currentColor' 
             viewBox='0 0 24 24'
@@ -66,11 +79,11 @@ const ScrollNavigationButtons = () => {
       {currentSection < totalSections - 1 && (
         <button
           onClick={scrollToNext}
-          className='group bg-gray-800 text-white p-4 rounded-full shadow-lg hover:bg-black transition-all duration-300 hover:scale-110 active:scale-95 animate-bounce'
+          className='group bg-gray-800/90 text-white p-3 md:p-4 rounded-full shadow-lg hover:bg-black transition-all duration-300 hover:scale-110 active:scale-95 md:animate-bounce'
           aria-label='Scroll to next section'
         >
           <svg 
-            className='w-6 h-6 transition-transform duration-300 group-hover:translate-y-1' 
+            className='w-5 h-5 md:w-6 md:h-6 transition-transform duration-300 group-hover:translate-y-1' 
             fill='none' 
             stroke='currentColor' 
             viewBox='0 0 24 24'
@@ -81,7 +94,7 @@ const ScrollNavigationButtons = () => {
       )}
 
       {/* Section Indicators */}
-      <div className='flex flex-col gap-2 items-center mt-2'>
+      <div className='hidden md:flex flex-col gap-2 items-center mt-2'>
         {[...Array(totalSections)].map((_, index) => (
           <button
             key={index}

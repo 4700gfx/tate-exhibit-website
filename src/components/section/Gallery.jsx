@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom'
 import React, { useCallback, useEffect, useState } from 'react'
 import SectionHeader from '../common/SectionHeader'
 import picture1 from '../images/creative.jpg'
@@ -175,11 +176,11 @@ const Gallery = () => {
   const masonryHeights = ['md:h-[20vh]', 'md:h-[24vh]', 'md:h-[18vh]', 'md:h-[22vh]'];
 
   return (
-    <section className='bg-tate-platinum lg:min-h-[90vh] lg:max-h-[90vh] w-[92vw] md:w-[85vw] mt-4 mx-auto p-5 md:p-10 flex flex-col lg:overflow-hidden'>
+    <section className='bg-tate-platinum lg:min-h-[90vh] tall:max-h-[90vh] w-[92vw] md:w-[85vw] mt-4 mx-auto p-5 md:p-10 flex flex-col tall:overflow-hidden'>
       <SectionHeader className='mb-4' />
 
       {/* Section Title & Filters */}
-      <div className='mb-4'>
+      <div className='mb-4' data-reveal>
         <div className='hero-tagline font-semibold text-3xl md:text-5xl font-tate-primary leading-tight mb-3'>
           <h1>Gallery</h1>
         </div>
@@ -253,9 +254,9 @@ const Gallery = () => {
       </div>
 
       {/* Gallery Content */}
-      <div className='flex flex-col md:flex-row gap-4 flex-1 lg:overflow-hidden'>
+      <div className='flex flex-col md:flex-row gap-4 flex-1 tall:overflow-hidden'>
         {/* Main Image Display */}
-        <div className='w-full md:w-3/5 flex flex-col h-[55vh] md:h-[60vh] lg:h-auto'>
+        <div className='w-full md:w-3/5 flex flex-col h-[52svh] sm:h-[56svh] md:h-[60vh] tall:h-auto' data-reveal>
           <button
             type='button'
             className='relative flex-1 overflow-hidden shadow-lg cursor-pointer group text-left'
@@ -280,14 +281,15 @@ const Gallery = () => {
               </div>
               <h2 className='text-2xl font-semibold text-white font-tate-primary mb-1'>{displayImage.title}</h2>
               <p className='text-sm text-white/80 font-tate-secondary line-clamp-2'>{displayImage.description}</p>
-              <p className='text-xs text-white/60 font-tate-secondary mt-2'>Tap to view full size</p>
+              <p className='text-xs text-white/60 font-tate-secondary mt-2'><span className='[@media(hover:hover)]:hidden'>Tap</span><span className='[@media(hover:none)]:hidden'>Click</span> to view full size</p>
             </div>
           </button>
         </div>
 
         {/* Masonry Thumbnail Grid with Scroll Buttons */}
         <div
-          className='w-full md:w-2/5 flex flex-col gap-2 md:h-[60vh] lg:h-auto'
+          className='w-full md:w-2/5 flex flex-col gap-2 md:h-[60vh] tall:h-auto'
+          data-reveal
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
           onFocus={() => setIsPaused(true)}
@@ -340,7 +342,7 @@ const Gallery = () => {
                     decoding='async'
                     className='w-full h-full object-cover transition-transform duration-300 group-hover:scale-110'
                   />
-                  <div className='absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3'>
+                  <div className='absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 [@media(hover:none)]:opacity-100 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3'>
                     <p className='text-white text-sm font-semibold font-tate-primary'>{image.title}</p>
                     <p className='text-white/80 text-xs font-tate-secondary'>{image.category}</p>
                   </div>
@@ -363,8 +365,8 @@ const Gallery = () => {
         </div>
       </div>
 
-      {/* Full Screen Modal */}
-      {isModalOpen && modalImage && (
+      {/* Full Screen Modal, rendered on <body> so the section's scroll animation can't shift it */}
+      {isModalOpen && modalImage && createPortal(
         <div 
           className='fixed inset-0 bg-black/95 z-[200] flex items-center justify-center p-4 md:p-8 overflow-y-auto'
           onClick={closeModal}
@@ -400,7 +402,8 @@ const Gallery = () => {
               <p className='text-base md:text-lg font-tate-secondary leading-relaxed'>{modalImage.description}</p>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
     </section>

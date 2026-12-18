@@ -1,4 +1,6 @@
+import { useEffect } from 'react'
 import './App.css'
+import { ScrollTrigger } from './lib/motion'
 import Navbar from './components/section/Navbar'
 import Hero from './components/section/Hero'
 import AboutMe from './components/section/AboutMe'
@@ -9,6 +11,16 @@ import BlendingAnimations from './components/section/BlendingAnimations'
 import ScrollNavigationButtons from './components/common/ScrollNavigationButtons'
 
 function App() {
+  // Photos and fonts change section heights as they load, so re-measure the
+  // scroll animations once they're in
+  useEffect(() => {
+    const refresh = () => ScrollTrigger.refresh()
+    if (document.readyState === 'complete') refresh()
+    else window.addEventListener('load', refresh, { once: true })
+    document.fonts?.ready.then(refresh)
+    return () => window.removeEventListener('load', refresh)
+  }, [])
+
   return (
     <div className='main-container'>
       <Navbar />

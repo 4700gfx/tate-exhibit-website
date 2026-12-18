@@ -66,11 +66,11 @@ const ContactMe = () => {
   const isSending = status === 'sending'
 
   return (
-    <section className='bg-tate-platinum lg:min-h-[90vh] lg:max-h-[90vh] w-[92vw] md:w-[85vw] mt-4 mb-10 mx-auto p-5 md:p-10 flex flex-col lg:overflow-hidden'>
+    <section className='bg-tate-platinum lg:min-h-[90vh] tall:max-h-[90vh] w-[92vw] md:w-[85vw] mt-4 mb-10 mx-auto p-5 md:p-10 flex flex-col tall:overflow-hidden'>
       <SectionHeader />
 
       {/* Section Title */}
-      <div className='hero-tagline font-semibold text-3xl md:text-6xl font-tate-primary mb-6 leading-tight text-center'>
+      <div className='hero-tagline font-semibold text-3xl md:text-6xl font-tate-primary mb-6 leading-tight text-center' data-reveal>
         <h1>Let's Connect</h1>
         <h2 className='text-xl md:text-2xl font-tate-secondary font-normal mt-2'>Get in touch for collaborations and inquiries</h2>
       </div>
@@ -79,7 +79,7 @@ const ContactMe = () => {
       <div className='flex-1 flex items-center justify-center'>
         <div className='w-full max-w-2xl'>
           {/* Contact Form */}
-          <form onSubmit={handleSubmit} className='space-y-3 mb-6'>
+          <form onSubmit={handleSubmit} className='space-y-3 mb-6' data-reveal>
             <div className='grid grid-cols-1 sm:grid-cols-2 gap-3'>
               <label className='block'>
                 <span className='sr-only'>Your name</span>
@@ -171,7 +171,7 @@ const ContactMe = () => {
           </form>
 
           {/* Contact Info & Social */}
-          <div className='flex flex-col sm:flex-row justify-between items-start gap-6'>
+          <div className='flex flex-col sm:flex-row justify-between items-start gap-6' data-reveal>
             <div className='flex-1'>
               <h3 className='text-xl font-semibold font-tate-primary mb-2'>Contact Info</h3>
               <ul className='space-y-2 font-tate-secondary text-base'>
